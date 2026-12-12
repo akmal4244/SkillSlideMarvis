@@ -1,0 +1,27 @@
+{
+  "slug": "contoh", "tajuk": "Contoh SkillSlideMarvis", "huraian": "Dek contoh: semua jenis slaid.", "bahasa": "ms", "laman": "./",
+  "warna": { "aksen": "#2563eb", "lembut": "#e0eaff" },
+  "slaid": [
+    { "jenis": "tajuk", "tajuk": "Slaid yang **senang diulang kaji**", "subtajuk": "Setiap jenis slaid dalam satu dek contoh.", "nota": "Tekan anak panah kanan untuk maju satu langkah pada satu masa." },
+    { "jenis": "objektif", "tajuk": "Selepas dek ini, anda boleh", "poin": ["Pilih **jenis slaid** yang sesuai dengan mesej", "Tunjuk proses **satu langkah pada satu masa**", "Semak teks melimpah **sebelum membentang**"] },
+    { "jenis": "langkah", "tajuk": "Hantar permohonan dalam **tiga langkah**", "gambar": "aset/skrin.svg", "langkah": [
+      { "teks": "Isi **nama program** seperti dalam surat kelulusan.", "x": 30, "y": 37, "zum": 1.15 },
+      { "teks": "Lepaskan **fail PDF** ke dalam kotak ini.", "x": 50, "y": 58, "zum": 1.15 },
+      { "teks": "Semak sekali lagi, kemudian tekan **Hantar**.", "x": 75, "y": 79, "zum": 1.2 } ] },
+    { "jenis": "kes", "kecil": "Kajian kes rekaan", "tajuk": "Borang kertas **bertimbun** di kaunter", "gambar": { "fail": "aset/kes.svg", "alt": "Timbunan borang di atas meja di sebelah komputer" }, "masalah": "Pegawai menaip semula setiap borang, jadi semakan lambat.", "hasil": "Data ditaip sekali sahaja. Pegawai fokus pada semakan.", "alir": [
+      { "ikon": "orang", "tajuk": "Pemohon", "teks": "isi dalam talian" }, { "ikon": "data", "tajuk": "Sistem", "teks": "semak medan wajib" }, { "ikon": "ai", "tajuk": "AI", "teks": "ringkaskan dokumen" }, { "ikon": "semak", "tajuk": "Pegawai", "teks": "buat keputusan" } ] },
+    { "jenis": "alir", "tajuk": "Dari soalan ke **jawapan yang disemak**", "alir": [
+      { "ikon": "idea", "tajuk": "Tanya", "teks": "Nyatakan tujuan" }, { "ikon": "dokumen", "tajuk": "Beri bahan", "teks": "Lampirkan sumber" }, { "ikon": "ai", "tajuk": "Jana", "teks": "Dapatkan draf" }, { "ikon": "cari", "tajuk": "Semak", "teks": "Banding dengan sumber" }, { "ikon": "hantar", "tajuk": "Guna", "teks": "Simpan versi akhir" } ] },
+    { "jenis": "kronologi", "tajuk": "Pelan **empat minggu**", "peristiwa": [
+      { "tarikh": "Minggu 1", "tajuk": "Petakan kerja", "teks": "Senaraikan tugas berulang." }, { "tarikh": "Minggu 2", "tajuk": "Cuba satu tugas", "teks": "Pilih yang berisiko rendah." }, { "tarikh": "Minggu 3", "tajuk": "Ukur masa", "teks": "Catat sebelum dan selepas." }, { "tarikh": "Minggu 4", "tajuk": "Kongsi cara", "teks": "Tulis panduan satu muka." } ] },
+    { "jenis": "carta", "carta": "bar", "tajuk": "Semakan mengambil **masa paling lama**", "unit": " min", "data": [ { "label": "Terima borang", "nilai": 5 }, { "label": "Taip data", "nilai": 18 }, { "label": "Semak dokumen", "nilai": 32 }, { "label": "Hantar surat", "nilai": 9 } ], "sumber": "data rekaan untuk contoh" },
+    { "jenis": "carta", "carta": "garis", "tajuk": "Permohonan **naik** setiap bulan", "data": [ { "label": "Jan", "nilai": 40 }, { "label": "Feb", "nilai": 52 }, { "label": "Mac", "nilai": 49 }, { "label": "Apr", "nilai": 71 }, { "label": "Mei", "nilai": 88 } ], "sumber": "data rekaan untuk contoh" },
+    { "jenis": "carta", "carta": "donat", "tajuk": "Separuh masa dihabiskan untuk **semakan**", "unit": "%", "jumlahLabel": "masa kerja", "data": [ { "label": "Semakan", "nilai": 50 }, { "label": "Menaip", "nilai": 28 }, { "label": "Hantar", "nilai": 14 }, { "label": "Lain-lain", "nilai": 8 } ], "sumber": "data rekaan untuk contoh" },
+    { "jenis": "angka", "tajuk": "Kesan selepas **sebulan**", "angka": [ { "nilai": 64, "akhiran": " min", "label": "masa asal bagi satu permohonan" }, { "nilai": 21, "akhiran": " min", "label": "masa baharu selepas borang dalam talian" } ], "sumber": "data rekaan untuk contoh" },
+    { "jenis": "tiga_d", "jenis3d": "bar", "tajuk": "Pusingkan carta untuk **lihat beza**", "data": [ { "label": "Jan", "nilai": 40 }, { "label": "Feb", "nilai": 52 }, { "label": "Mac", "nilai": 49 }, { "label": "Apr", "nilai": 71 }, { "label": "Mei", "nilai": 88 } ] },
+    { "jenis": "banding", "tajuk": "Arahan kabur dan **arahan jelas**", "kiri": { "tajuk": "Kabur", "poin": ["\"Buat surat.\"", "AI meneka tujuan dan nada"] }, "kanan": { "tajuk": "Jelas", "poin": ["\"Tulis surat jemputan satu muka kepada pengarah IPT.\"", "Tujuan, pembaca dan panjang disebut"] } },
+    { "jenis": "kod", "tajuk": "Salin **arahan** ini", "kod": "Peranan: Anda pembantu pegawai tadbir.\nTugas: Ringkaskan minit mesyuarat yang dilampirkan.\nFormat: 5 poin, kemudian jadual tindakan (perkara, pegawai, tarikh).\nHad: Guna fakta dalam lampiran sahaja. Tulis \"tiada maklumat\" jika tidak dinyatakan." },
+    { "jenis": "kuiz", "soalan": "Siapa buat **keputusan akhir**?", "pilihan": ["Model AI", "Pegawai yang bertanggungjawab", "Sesiapa yang paling cepat", "Tiada siapa"], "jawapan": 1, "sebab": "AI membantu menyediakan maklumat. Pegawai menyemak dan menanggung keputusan." },
+    { "jenis": "tutup", "tajuk": "Giliran **anda**", "poin": ["Tukar isi dalam `slaid.json`", "Jalankan semakan", "Muat naik folder siap"] }
+  ]
+}

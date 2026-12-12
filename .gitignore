@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.*
+!.env.example
+projek/
+keluar/
+.DS_Store

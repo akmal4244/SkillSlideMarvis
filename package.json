@@ -1,0 +1,20 @@
+{
+  "name": "skill-slide-marvis",
+  "version": "1.0.0",
+  "description": "Skill dan enjin slaid HTML moden: 3D, carta, aliran beranimasi, kronologi, langkah demi langkah dan kuiz.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "demo": "node skrip/bina.mjs contoh/slaid.json",
+    "bina": "node skrip/bina.mjs",
+    "lihat": "node skrip/lihat.mjs",
+    "semak": "node skrip/semak.mjs",
+    "gambar": "node skrip/gambar.mjs"
+  },
+  "dependencies": {
+    "@fontsource/plus-jakarta-sans": "^5.1.0",
+    "three": "^0.170.0"
+  }
+}

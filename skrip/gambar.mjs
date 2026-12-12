@@ -1,0 +1,10 @@
+// Jana satu gambar dengan kunci pengguna sendiri.
+//   node skrip/gambar.mjs gemini projek/aset/kes.png "arahan gambar"
+import fs from 'node:fs';
+import path from 'node:path';
+import { berhenti } from './lib.mjs';
+const [alat, keluar, ...r] = process.argv.slice(2), arahan = r.join(' '); if (!['gemini', 'openai'].includes(alat) || !keluar || !arahan) berhenti('Guna: node skrip/gambar.mjs gemini|openai <fail.png> "arahan"');
+if (fs.existsSync(keluar)) berhenti('Fail sudah ada: ' + keluar); let b64;
+if (alat === 'gemini') { const k = process.env.GEMINI_API_KEY, m = process.env.GEMINI_IMAGE_MODEL; if (!k || !m) berhenti('Isi GEMINI_API_KEY dan GEMINI_IMAGE_MODEL (nama model imej semasa) dalam .env.'); const x = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': k }, body: JSON.stringify({ contents: [{ parts: [{ text: arahan }] }], generationConfig: { responseModalities: ['TEXT', 'IMAGE'] } }) }), j = await x.json(); if (!x.ok) berhenti(`Gemini ${x.status}: ${j.error?.message || ''}`); b64 = j.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData.data; }
+else { const k = process.env.OPENAI_API_KEY, m = process.env.OPENAI_IMAGE_MODEL; if (!k || !m) berhenti('Isi OPENAI_API_KEY dan OPENAI_IMAGE_MODEL (nama model imej semasa) dalam .env.'); const x = await fetch('https://api.openai.com/v1/images/generations', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + k }, body: JSON.stringify({ model: m, prompt: arahan, size: '1536x1024' }) }), j = await x.json(); if (!x.ok) berhenti(`OpenAI ${x.status}: ${j.error?.message || ''}`); b64 = j.data?.[0]?.b64_json; }
+if (!b64) berhenti('Tiada gambar dalam balasan. Ubah arahan atau semak nama model.'); fs.mkdirSync(path.dirname(path.resolve(keluar)), { recursive: true }); fs.writeFileSync(keluar, Buffer.from(b64, 'base64')); console.log('Disimpan: ' + keluar + '. Semak tulisan, tangan dan fakta dalam gambar sebelum guna.');
