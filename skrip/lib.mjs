@@ -22,5 +22,5 @@ export async function browser() {
   ws.onmessage = e => { const m = JSON.parse(e.data); if (m.method === 'Runtime.exceptionThrown') ralat.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text); if (m.method === 'Network.responseReceived' && m.params.response.status >= 400 && !/favicon\.ico/.test(m.params.response.url)) ralat.push(m.params.response.status + ' ' + m.params.response.url); P.get(m.id)?.(m.result); P.delete(m.id); };
   await new Promise(r => ws.onopen = r); const cdp = (method, params = {}) => new Promise(r => { P.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
   await cdp('Runtime.enable'); await cdp('Page.enable'); await cdp('Network.enable');
-  return { cdp, ralat, w, ev: async x => (await cdp('Runtime.evaluate', { expression: x, awaitPromise: true, returnByValue: true }))?.result?.value, tutup: () => { try { px.kill(); } catch { } } };
+  return { cdp, ralat, w, ev: async x => (await cdp('Runtime.evaluate', { expression: x, awaitPromise: true, returnByValue: true }))?.result?.value, tutup: async () => { try { await Promise.race([cdp('Browser.close'), w(1500)]); } catch { } try { px.kill(); } catch { } } };
 }
